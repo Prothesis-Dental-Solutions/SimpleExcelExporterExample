@@ -25,14 +25,14 @@
     [Index(4)]
     public bool? IsActiveFlag { get; set; }
 
-    [CellDefinition(CellDataType.Boolean)]
+    [CellDefinition(CellDataType.Number)]
     [Header(typeof(TeamRes), "SizeColumnName")]
     [Index(5)]
     public double? Size { get; set; }
 
     [CellDefinition(CellDataType.Number)]
     [Header(typeof(TeamRes), "SalaryColumnName")]
-    [Index(5)]
+    [Index(6)]
     public decimal? Salary { get; set; }
   }
 }
