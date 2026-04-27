@@ -33,10 +33,13 @@ var n = DateTime.Now;
 var tempDi = new DirectoryInfo($"ExampleOutput-{n.Year - 2000:00}-{n.Month:00}-{n.Day:00}-{n.Hour:00}{n.Minute:00}{n.Second:00}");
 tempDi.Create();
 
-// Export team to an excel file
-using var memoryStream = new MemoryStream();
-using var streamWriter = new StreamWriter(memoryStream);
-SpreadsheetWriter spreadsheetWriter = new SpreadsheetWriter(streamWriter.BaseStream, team);
-spreadsheetWriter.Write();
-using FileStream file = new FileStream(Path.Combine(tempDi.FullName, "Team.xlsx"), FileMode.Create, FileAccess.Write);
-memoryStream.WriteTo(file);
+// 1. Annotated POCOs — let the writer discover the structure via reflection.
+using (var stream = new FileStream(Path.Combine(tempDi.FullName, "Team.xlsx"), FileMode.Create, FileAccess.Write))
+{
+  new SpreadsheetWriter(stream, team).Write();
+}
+
+// 2. WorkbookDfn — explicit, attribute-free.
+WorkbookDfnExample.Run(tempDi);
+
+Console.WriteLine($"Wrote files to {tempDi.FullName}");
