@@ -7,4 +7,4 @@ Console app demonstrating both ways to use [SimpleExcelExporter](https://www.nug
 
 Run with `dotnet run`. Both files land in a timestamped `ExampleOutput-*` directory next to the binary.
 
-Targets .NET 8 against `SimpleExcelExporter` 1.5.0.
+Targets .NET 10 against `SimpleExcelExporter` 2.0.0.
